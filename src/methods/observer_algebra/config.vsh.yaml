@@ -1,0 +1,80 @@
+__merge__: /src/api/comp_method.yaml
+
+name: observer_algebra
+label: Observer Algebra (MultiObserver)
+summary: Pure raw-data multi-paradigm foundation-model & transcriptome Observer Algebra (zero sklearn, max_dim=None).
+description: |
+  Enforces the Raw-Data Axiom: drops all normalized/PCA/nosink variants and fuses full unreduced
+  raw foundation-model representations (`gf2_cls` 768-D, `scgpt_cls` 512-D, `esm2_emb` 480-D)
+  alongside 100% unmodified raw transcriptome counts (`layers['counts']` in declarative `Log1p('counts')`
+  units, `max_dim=None`) via closed-form Multi-Observer Algebra (`multiobserver`, zero `sklearn`).
+  Fits Two-Level Laird-Ware `MultiObserverCalculus(max_dim=None, groups=batch)` strictly on
+  `input_train` donors for PoE-Bures aligned consensus `obsm['X_emb']` (`calc.infer_aligned`) and
+  `HarmonicClassificationMultiObserver` (`joint=True, harmonics='auto', max_dim=None, groups=batch`) for `obs['label_pred']`.
+links:
+  repository: https://github.com/robertdbak/multiview
+  documentation: https://github.com/robertdbak/multiview/tree/main/code/packages/multiobserver
+references:
+  bibtex: |
+    @misc{bak2026imperfectviews,
+      title  = {Algebra for Imperfect Views},
+      author = {B{\k{a}}k, Robert},
+      year   = {2026},
+      url    = {https://github.com/robertdbak/multiview}
+    }
+info:
+  preferred_normalization: counts
+arguments:
+  - name: "--fm_views_npz"
+    type: string
+    default: ""
+    description: Optional path to unreduced raw multi-paradigm FM views (.npz); falls back to disjoint raw count panels when empty.
+  - name: "--output_full_emb"
+    type: string
+    default: ""
+    description: Optional path to write full (train + test) consensus embedding AnnData (`obsm['X_emb']`) for downstream scib scoring.
+  - name: "--output_model"
+    type: string
+    default: ""
+    description: Optional path to save pure raw-unit `.npz` MultiObserver archive.
+  - name: "--k_candidates"
+    type: integer
+    multiple: true
+    description: Optional candidate shared latent ranks K (empty selects K automatically via unbounded held-out LOO-R^2 on training donors).
+  - name: "--n_iter"
+    type: integer
+    default: 35
+    description: Number of closed-form Two-Level Laird-Ware EM iterations.
+    info:
+      test_default: 5
+  - name: "--profile"
+    type: string
+    choices: [best, strict]
+    default: best
+    description: Sensor-physics profile ('best' uses project.toml; 'strict' uses universal zero-peeking & strictly inductive project.strict.toml).
+  - name: "--device"
+    type: string
+    default: auto
+    description: Execution backend ('auto' dispatches to CUDA when available, pure NumPy on CPU).
+resources:
+  - type: python_script
+    path: script.py
+  - path: project.toml
+  - path: project.strict.toml
+engines:
+  - type: docker
+    image: openproblems/base_python:1
+    setup:
+      - type: apt
+        packages:
+          - git
+      - type: python
+        upgrade: false
+        packages:
+          - "multiobserver @ git+https://github.com/robertdbak/multiview.git@main#subdirectory=code/packages/multiobserver"
+  - type: native
+runners:
+  - type: executable
+  - type: nextflow
+    directives:
+      label: [midtime, midmem, midcpu]

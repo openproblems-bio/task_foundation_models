@@ -1,0 +1,36 @@
+name = "openproblems_foundation_models"
+mode = "classification"
+enforce_raw_data = true
+allow_joint = "force_true"
+allow_harmonic = "auto"
+
+[observer_specs.Geneformer_V2_CLS]
+unit = "linear"
+scale_policy = "isotropic"
+exposure = "none"
+
+[observer_specs.scGPT_CLS]
+unit = "linear"
+scale_policy = "isotropic"
+exposure = "none"
+
+[observer_specs.ESM2_Protein]
+unit = "linear"
+scale_policy = "isotropic"
+exposure = "none"
+
+[observer_specs.Raw_Transcriptome_Counts]
+unit = "log1p"
+scale_policy = "isotropic"
+exposure = "cp10k"
+
+[observer_specs.GenePanel]
+unit = "log1p"
+scale_policy = "isotropic"
+exposure = "cp10k"
+
+[openproblems]
+n_panels = 3
+n_iter = 35
+use_batch = true
+unsupervised_k_candidates = [12, 16, 20, 24, 30]
