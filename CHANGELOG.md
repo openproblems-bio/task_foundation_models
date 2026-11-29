@@ -6,6 +6,9 @@
 
 ## NEW FUNCTIONALITY
 
+
+* Add `methods/observer_algebra` (Observer Algebra / `multiobserver`): Closed-form Multi-Observer Algebra consensus + Stein-H4 classification across foundation-model views and raw `layers['counts']`.
+
 * Added `control_methods/true_labels` component (PR #5).
 
 * Added `methods/logistic_regression` component (PR #5).
